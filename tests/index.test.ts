@@ -564,6 +564,25 @@ describe('request building', () => {
     clientSecret: 'My Client Secret',
   });
 
+  test('OAS no-auth operation create skips auth header validation', async () => {
+    let requestHeaders: Headers | undefined;
+    const testFetch = async (_url: string | URL | Request, init: RequestInit = {}): Promise<Response> => {
+      requestHeaders = init.headers as Headers;
+      return new Response(JSON.stringify({}), { headers: { 'Content-Type': 'application/json' } });
+    };
+    const client = new Finch({
+      accessToken: 'My Access Token',
+      clientID: '4ab15e51-11ad-49f4-acae-f343b7794375',
+      clientSecret: 'My Client Secret',
+      fetch: testFetch,
+    });
+
+    await client.accessTokens.create({ code: 'code' });
+
+    expect(requestHeaders).toBeInstanceOf(Headers);
+    expect(requestHeaders!.has('authorization')).toBe(false);
+  });
+
   describe('custom headers', () => {
     test('handles undefined', async () => {
       const { req } = await client.buildRequest({
