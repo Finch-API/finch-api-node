@@ -805,7 +805,11 @@ export class Finch {
       options.headers,
     ]);
 
-    this.validateHeaders(headers);
+    // An explicit empty per-operation security object denotes an unauthenticated operation.
+    // Preserve validation for omitted security and for every configured security scheme.
+    if (!(options.__security && isEmptyObj(options.__security))) {
+      this.validateHeaders(headers);
+    }
 
     return headers.values;
   }
