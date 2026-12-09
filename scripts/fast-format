@@ -24,10 +24,10 @@ if [ ! -f "$FILE_LIST" ]; then
     exit 1
 fi
 
-echo "==> Running eslint --fix"
-ESLINT_FILES="$(grep '\.ts$' "$FILE_LIST" || true)"
-if ! [ -z "$ESLINT_FILES" ]; then
-   echo "$ESLINT_FILES" | xargs ./node_modules/.bin/eslint --cache --fix
+echo "==> Running biome lint --write"
+BIOME_FILES="$(grep '\.ts$' "$FILE_LIST" || true)"
+if ! [ -z "$BIOME_FILES" ]; then
+   echo "$BIOME_FILES" | xargs ./node_modules/.bin/biome lint --write --no-errors-on-unmatched
 fi
 
 echo "==> Running prettier --write"
