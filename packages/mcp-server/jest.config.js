@@ -1,7 +1,5 @@
-import type { JestConfigWithTsJest } from 'ts-jest';
-
-const config: JestConfigWithTsJest = {
-  preset: 'ts-jest/presets/default-esm',
+/** @type {import('jest').Config} */
+const config = {
   testEnvironment: 'node',
   transform: {
     '^.+\\.(t|j)sx?$': ['@swc/jest', { sourceMaps: 'inline' }],
@@ -14,4 +12,4 @@ const config: JestConfigWithTsJest = {
   testPathIgnorePatterns: ['scripts'],
 };
 
-export default config;
+module.exports = config;

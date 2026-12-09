@@ -25,14 +25,14 @@ All files in the `examples/` directory are not modified by the generator and can
 ```ts
 // add an example to examples/<your-example>.ts
 
-#!/usr/bin/env -S npm run tsn -T
+#!/usr/bin/env -S npm run tsn
 …
 ```
 
 ```sh
 $ chmod +x examples/<your-example>.ts
 # run the example against your api
-$ yarn tsn -T examples/<your-example>.ts
+$ yarn tsn examples/<your-example>.ts
 ```
 
 ## Using the repository from source
@@ -78,7 +78,7 @@ $ yarn run test
 ## Linting and formatting
 
 This repository uses [prettier](https://www.npmjs.com/package/prettier) and
-[eslint](https://www.npmjs.com/package/eslint) to format the code in the repository.
+[biome](https://www.npmjs.com/package/@biomejs/biome) to format the code in the repository.
 
 To lint:
 

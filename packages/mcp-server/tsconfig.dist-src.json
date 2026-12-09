@@ -6,6 +6,6 @@
   "compilerOptions": {
     "target": "es2015",
     "lib": ["DOM"],
-    "moduleResolution": "node"
+    "moduleResolution": "bundler"
   }
 }
