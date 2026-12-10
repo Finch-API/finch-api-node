@@ -26,6 +26,7 @@ describe('resource directory', () => {
     await expect(
       client.sandbox.directory.create(
         {
+          entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
           body: [
             {
               benefit_eligibility_class: 'benefit_eligibility_class',

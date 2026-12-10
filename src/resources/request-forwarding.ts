@@ -12,10 +12,16 @@ export class RequestForwarding extends APIResource {
    * API.
    */
   forward(
-    body: RequestForwardingForwardParams,
+    params: RequestForwardingForwardParams,
     options?: RequestOptions,
   ): APIPromise<RequestForwardingForwardResponse> {
-    return this._client.post('/forward', { body, ...options, __security: { bearerAuth: true } });
+    const { entity_ids, ...body } = params;
+    return this._client.post('/forward', {
+      query: { entity_ids },
+      body,
+      ...options,
+      __security: { bearerAuth: true },
+    });
   }
 }
 
@@ -82,33 +88,41 @@ export namespace RequestForwardingForwardResponse {
 
 export interface RequestForwardingForwardParams {
   /**
-   * The HTTP method for the forwarded request. Valid values include: `GET` , `POST`
-   * , `PUT` , `DELETE` , and `PATCH`.
+   * Body param: The HTTP method for the forwarded request. Valid values include:
+   * `GET` , `POST` , `PUT` , `DELETE` , and `PATCH`.
    */
   method: string;
 
   /**
-   * The URL route path for the forwarded request. This value must begin with a
-   * forward-slash ( / ) and may only contain alphanumeric characters, hyphens, and
-   * underscores.
+   * Body param: The URL route path for the forwarded request. This value must begin
+   * with a forward-slash ( / ) and may only contain alphanumeric characters,
+   * hyphens, and underscores.
    */
   route: string;
 
   /**
-   * The body for the forwarded request. This value must be specified as either a
-   * string or a valid JSON object.
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
+  /**
+   * Body param: The body for the forwarded request. This value must be specified as
+   * either a string or a valid JSON object.
    */
   data?: string | null;
 
   /**
-   * The query parameters for the forwarded request. This value must be specified as
-   * a valid JSON object rather than a query string.
+   * Body param: The query parameters for the forwarded request. This value must be
+   * specified as a valid JSON object rather than a query string.
    */
   params?: { [key: string]: unknown } | null;
 
   /**
-   * The HTTP headers to include on the forwarded request. This value must be
-   * specified as an object of key-value pairs. Example:
+   * Body param: The HTTP headers to include on the forwarded request. This value
+   * must be specified as an object of key-value pairs. Example:
    * `{"Content-Type": "application/xml", "X-API-Version": "v1" }`
    */
   request_headers?: { [key: string]: unknown } | null;

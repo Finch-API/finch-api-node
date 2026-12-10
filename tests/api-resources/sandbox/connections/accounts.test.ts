@@ -50,7 +50,7 @@ describe('resource accounts', () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
       client.sandbox.connections.accounts.update(
-        { connection_status: 'reauth' },
+        { entity_ids: ['550e8400-e29b-41d4-a716-446655440000'], connection_status: 'reauth' },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Finch.NotFoundError);

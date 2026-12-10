@@ -39,10 +39,12 @@ export class Accounts extends APIResource {
    * ```
    */
   update(
-    body: AccountUpdateParams | null | undefined = {},
+    params: AccountUpdateParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<AccountUpdateResponse> {
+    const { entity_ids, ...body } = params ?? {};
     return this._client.put('/sandbox/connections/accounts', {
+      query: { entity_ids },
       body,
       ...options,
       __security: { bearerAuth: true },
@@ -134,6 +136,17 @@ export interface AccountCreateParams {
 }
 
 export interface AccountUpdateParams {
+  /**
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
+  /**
+   * Body param
+   */
   connection_status?: Shared.ConnectionStatusType;
 }
 

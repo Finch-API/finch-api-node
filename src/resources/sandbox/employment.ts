@@ -20,10 +20,12 @@ export class Employment extends APIResource {
    */
   update(
     individualID: string,
-    body: EmploymentUpdateParams | null | undefined = {},
+    params: EmploymentUpdateParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<EmploymentUpdateResponse> {
+    const { entity_ids, ...body } = params ?? {};
     return this._client.put(path`/sandbox/employment/${individualID}`, {
+      query: { entity_ids },
       body,
       ...options,
       __security: { bearerAuth: true },
@@ -210,36 +212,44 @@ export namespace EmploymentUpdateResponse {
 
 export interface EmploymentUpdateParams {
   /**
-   * The employer defined benefit eligibility class that groups an employee into a
-   * set of eligible benefit plans, as stored by the provider. Null when not
-   * configured.
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
+  /**
+   * Body param: The employer defined benefit eligibility class that groups an
+   * employee into a set of eligible benefit plans, as stored by the provider. Null
+   * when not configured.
    */
   benefit_eligibility_class?: string | null;
 
   /**
-   * Worker's compensation classification code for this employee
+   * Body param: Worker's compensation classification code for this employee
    */
   class_code?: string | null;
 
   /**
-   * Custom fields for the individual. These are fields which are defined by the
-   * employer in the system. Custom fields are not currently supported for assisted
-   * connections.
+   * Body param: Custom fields for the individual. These are fields which are defined
+   * by the employer in the system. Custom fields are not currently supported for
+   * assisted connections.
    */
   custom_fields?: Array<EmploymentUpdateParams.CustomField> | null;
 
   /**
-   * The department object.
+   * Body param: The department object.
    */
   department?: EmploymentUpdateParams.Department | null;
 
   /**
-   * The employment object.
+   * Body param: The employment object.
    */
   employment?: EmploymentUpdateParams.Employment | null;
 
   /**
-   * The detailed employment status of the individual.
+   * Body param: The detailed employment status of the individual.
    */
   employment_status?:
     | 'active'
@@ -251,87 +261,102 @@ export interface EmploymentUpdateParams {
     | 'terminated'
     | null;
 
+  /**
+   * Body param
+   */
   end_date?: string | null;
 
   /**
-   * The legal first name of the individual.
+   * Body param: The legal first name of the individual.
    */
   first_name?: string | null;
 
   /**
-   * The FLSA status of the individual. Available options: `exempt`, `non_exempt`,
-   * `unknown`.
+   * Body param: The FLSA status of the individual. Available options: `exempt`,
+   * `non_exempt`, `unknown`.
    */
   flsa_status?: 'exempt' | 'non_exempt' | 'unknown' | null;
 
   /**
-   * IRS flag indicating whether the employee is classified as a Highly Compensated
-   * Employee for nondiscrimination testing purposes (ADP/ACP tests). US-only.
+   * Body param: IRS flag indicating whether the employee is classified as a Highly
+   * Compensated Employee for nondiscrimination testing purposes (ADP/ACP tests).
+   * US-only.
    */
   highly_compensated_employee?: boolean | null;
 
   /**
-   * The employee's income as reported by the provider. This may not always be
-   * annualized income, but may be in units of bi-weekly, semi-monthly, daily, etc,
-   * depending on what information the provider returns.
+   * Body param: The employee's income as reported by the provider. This may not
+   * always be annualized income, but may be in units of bi-weekly, semi-monthly,
+   * daily, etc, depending on what information the provider returns.
    */
   income?: HRISAPI.Income | null;
 
   /**
-   * The array of income history.
+   * Body param: The array of income history.
    */
   income_history?: Array<HRISAPI.Income | null> | null;
 
   /**
-   * `true` if the individual an an active employee or contractor at the company.
+   * Body param: `true` if the individual an an active employee or contractor at the
+   * company.
    */
   is_active?: boolean | null;
 
   /**
-   * IRS flag indicating whether the employee is classified as a Key Employee for
-   * top-heavy testing purposes. US-only.
+   * Body param: IRS flag indicating whether the employee is classified as a Key
+   * Employee for top-heavy testing purposes. US-only.
    */
   key_employee?: boolean | null;
 
   /**
-   * The legal last name of the individual.
+   * Body param: The legal last name of the individual.
    */
   last_name?: string | null;
 
+  /**
+   * Body param
+   */
   latest_rehire_date?: string | null;
 
+  /**
+   * Body param
+   */
   location?: HRISAPI.Location | null;
 
   /**
-   * The manager object representing the manager of the individual within the org.
+   * Body param: The manager object representing the manager of the individual within
+   * the org.
    */
   manager?: EmploymentUpdateParams.Manager | null;
 
   /**
-   * The legal middle name of the individual.
+   * Body param: The legal middle name of the individual.
    */
   middle_name?: string | null;
 
   /**
-   * The source system's unique employment identifier for this individual
+   * Body param: The source system's unique employment identifier for this individual
    */
   source_id?: string | null;
 
+  /**
+   * Body param
+   */
   start_date?: string | null;
 
   /**
-   * The current title of the individual.
+   * Body param: The current title of the individual.
    */
   title?: string | null;
 
   /**
-   * The code identifying the union the employee is a member of, as configured in the
-   * payroll system.
+   * Body param: The code identifying the union the employee is a member of, as
+   * configured in the payroll system.
    */
   union_code?: string | null;
 
   /**
-   * The local chapter or local number within the employee's union.
+   * Body param: The local chapter or local number within the employee's union.
    */
   union_local?: string | null;
 }

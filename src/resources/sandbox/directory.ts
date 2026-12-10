@@ -18,8 +18,9 @@ export class Directory extends APIResource {
     params: DirectoryCreateParams | null | undefined = undefined,
     options?: RequestOptions,
   ): APIPromise<DirectoryCreateResponse> {
-    const { body } = params ?? {};
+    const { entity_ids, body } = params ?? {};
     return this._client.post('/sandbox/directory', {
+      query: { entity_ids },
       body: body,
       ...options,
       __security: { bearerAuth: true },
@@ -34,8 +35,16 @@ export type DirectoryCreateResponse = Array<unknown>;
 
 export interface DirectoryCreateParams {
   /**
-   * Array of individuals to create. Takes all combined fields from `/individual` and
-   * `/employment` endpoints. All fields are optional.
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
+  /**
+   * Body param: Array of individuals to create. Takes all combined fields from
+   * `/individual` and `/employment` endpoints. All fields are optional.
    */
   body?: Array<DirectoryCreateParams.Body>;
 }
