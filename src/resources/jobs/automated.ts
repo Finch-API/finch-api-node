@@ -22,15 +22,29 @@ export class Automated extends APIResource {
    * This endpoint is available for _Scale_ tier customers as an add-on. To request
    * access to this endpoint, please contact your Finch account manager.
    */
-  create(body: AutomatedCreateParams, options?: RequestOptions): APIPromise<AutomatedCreateResponse> {
-    return this._client.post('/jobs/automated', { body, ...options, __security: { bearerAuth: true } });
+  create(params: AutomatedCreateParams, options?: RequestOptions): APIPromise<AutomatedCreateResponse> {
+    const { entity_ids, ...body } = params;
+    return this._client.post('/jobs/automated', {
+      query: { entity_ids },
+      body,
+      ...options,
+      __security: { bearerAuth: true },
+    });
   }
 
   /**
    * Get an automated job by `job_id`.
    */
-  retrieve(jobID: string, options?: RequestOptions): APIPromise<AutomatedAsyncJob> {
-    return this._client.get(path`/jobs/automated/${jobID}`, { ...options, __security: { bearerAuth: true } });
+  retrieve(
+    jobID: string,
+    query: AutomatedRetrieveParams | null | undefined = {},
+    options?: RequestOptions,
+  ): APIPromise<AutomatedAsyncJob> {
+    return this._client.get(path`/jobs/automated/${jobID}`, {
+      query,
+      ...options,
+      __security: { bearerAuth: true },
+    });
   }
 
   /**
@@ -178,18 +192,37 @@ export type AutomatedCreateParams =
 export declare namespace AutomatedCreateParams {
   export interface DataSyncAll {
     /**
-     * The type of job to start.
+     * Body param: The type of job to start.
      */
     type: 'data_sync_all';
+
+    /**
+     * Query param: The entity IDs to specify which entities' data to access. Provide
+     * exactly one entity ID per request; a maximum of one is accepted. Required when
+     * the connection has more than one entity — omitting it returns a `400`
+     * `invalid_request_error`. Optional for single-entity connections.
+     */
+    entity_ids?: Array<string>;
   }
 
   export interface W4FormEmployeeSync {
+    /**
+     * Body param
+     */
     params: W4FormEmployeeSync.Params;
 
     /**
-     * The type of job to start.
+     * Body param: The type of job to start.
      */
     type: 'w4_form_employee_sync';
+
+    /**
+     * Query param: The entity IDs to specify which entities' data to access. Provide
+     * exactly one entity ID per request; a maximum of one is accepted. Required when
+     * the connection has more than one entity — omitting it returns a `400`
+     * `invalid_request_error`. Optional for single-entity connections.
+     */
+    entity_ids?: Array<string>;
   }
 
   export namespace W4FormEmployeeSync {
@@ -202,7 +235,25 @@ export declare namespace AutomatedCreateParams {
   }
 }
 
+export interface AutomatedRetrieveParams {
+  /**
+   * The entity IDs to specify which entities' data to access. Provide exactly one
+   * entity ID per request; a maximum of one is accepted. Required when the
+   * connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+}
+
 export interface AutomatedListParams {
+  /**
+   * The entity IDs to specify which entities' data to access. Provide exactly one
+   * entity ID per request; a maximum of one is accepted. Required when the
+   * connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
   /**
    * Number of items to return
    */
@@ -220,6 +271,7 @@ export declare namespace Automated {
     type AutomatedCreateResponse as AutomatedCreateResponse,
     type AutomatedListResponse as AutomatedListResponse,
     type AutomatedCreateParams as AutomatedCreateParams,
+    type AutomatedRetrieveParams as AutomatedRetrieveParams,
     type AutomatedListParams as AutomatedListParams,
   };
 }

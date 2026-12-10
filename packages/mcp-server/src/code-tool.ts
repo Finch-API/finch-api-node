@@ -197,6 +197,13 @@ const localDenoHandler = async ({
       // with the upstream env vars taking precedence.
       env: { ...process.env, ...reqContext.upstreamClientEnvs },
     },
+  }).catch((err: unknown) => {
+    // Deno older than 2.9 rejects the worker's unix socket permission and exits at startup.
+    if (err instanceof Error && err.message === 'Deno exited before being ready') {
+      err.message +=
+        ' (Code execution requires Deno 2.9 or newer. If your Deno is older, run "deno upgrade".)';
+    }
+    throw err;
   });
 
   try {
@@ -244,6 +251,7 @@ const localDenoHandler = async ({
           });
         },
       );
+      req.on('error', reject);
 
       const body = JSON.stringify({
         opts,

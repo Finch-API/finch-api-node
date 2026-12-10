@@ -109,12 +109,15 @@ client.example.list(undefined, { headers: { ... } });
 - `client.hris.benefits.individuals.enrolledIDs()`
 - `client.hris.benefits.individuals.retrieveManyBenefits()`
 - `client.hris.benefits.individuals.unenrollMany()`
+- `client.jobs.automated.retrieve()`
 - `client.jobs.automated.list()`
+- `client.jobs.manual.retrieve()`
 - `client.sandbox.connections.accounts.update()`
 - `client.sandbox.directory.create()`
 - `client.sandbox.individual.update()`
 - `client.sandbox.employment.update()`
 - `client.sandbox.payment.create()`
+- `client.sandbox.jobs.configuration.retrieve()`
 - `client.payroll.payGroups.retrieve()`
 - `client.payroll.payGroups.list()`
 

@@ -73,6 +73,7 @@ describe('resource company', () => {
       ],
       primary_email: 'dev@stainless.com',
       primary_phone_number: 'primary_phone_number',
+      entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
     });
   });
 });

@@ -22,6 +22,9 @@ describe('resource jobs', () => {
   });
 
   test('create: required and optional params', async () => {
-    const response = await client.sandbox.jobs.create({ type: 'data_sync_all' });
+    const response = await client.sandbox.jobs.create({
+      type: 'data_sync_all',
+      entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
+    });
   });
 });

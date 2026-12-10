@@ -14,10 +14,16 @@ export class Payment extends APIResource {
    * ```
    */
   create(
-    body: PaymentCreateParams | null | undefined = {},
+    params: PaymentCreateParams | null | undefined = {},
     options?: RequestOptions,
   ): APIPromise<PaymentCreateResponse> {
-    return this._client.post('/sandbox/payment', { body, ...options, __security: { bearerAuth: true } });
+    const { entity_ids, ...body } = params ?? {};
+    return this._client.post('/sandbox/payment', {
+      query: { entity_ids },
+      body,
+      ...options,
+      __security: { bearerAuth: true },
+    });
   }
 }
 
@@ -34,13 +40,27 @@ export interface PaymentCreateResponse {
 }
 
 export interface PaymentCreateParams {
+  /**
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
+
+  /**
+   * Body param
+   */
   end_date?: string;
 
   /**
-   * Array of pay statements to include in the payment.
+   * Body param: Array of pay statements to include in the payment.
    */
   pay_statements?: Array<PaymentCreateParams.PayStatement>;
 
+  /**
+   * Body param
+   */
   start_date?: string;
 }
 

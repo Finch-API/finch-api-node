@@ -26,6 +26,7 @@ describe('resource payment', () => {
     await expect(
       client.sandbox.payment.create(
         {
+          entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
           end_date: '2019-12-27',
           pay_statements: [
             {

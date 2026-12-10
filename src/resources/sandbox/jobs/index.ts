@@ -4,6 +4,7 @@ export {
   Configuration,
   type SandboxJobConfiguration,
   type ConfigurationRetrieveResponse,
+  type ConfigurationRetrieveParams,
   type ConfigurationUpdateParams,
 } from './configuration';
 export { Jobs, type JobCreateResponse, type JobCreateParams } from './jobs';

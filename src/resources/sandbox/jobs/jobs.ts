@@ -4,6 +4,7 @@ import { APIResource } from '../../../core/resource';
 import * as ConfigurationAPI from './configuration';
 import {
   Configuration,
+  ConfigurationRetrieveParams,
   ConfigurationRetrieveResponse,
   ConfigurationUpdateParams,
   SandboxJobConfiguration,
@@ -24,8 +25,14 @@ export class Jobs extends APIResource {
    * });
    * ```
    */
-  create(body: JobCreateParams, options?: RequestOptions): APIPromise<JobCreateResponse> {
-    return this._client.post('/sandbox/jobs', { body, ...options, __security: { bearerAuth: true } });
+  create(params: JobCreateParams, options?: RequestOptions): APIPromise<JobCreateResponse> {
+    const { entity_ids, ...body } = params;
+    return this._client.post('/sandbox/jobs', {
+      query: { entity_ids },
+      body,
+      ...options,
+      __security: { bearerAuth: true },
+    });
   }
 }
 
@@ -53,9 +60,18 @@ export interface JobCreateResponse {
 
 export interface JobCreateParams {
   /**
-   * The type of job to start. Currently the only supported type is `data_sync_all`
+   * Body param: The type of job to start. Currently the only supported type is
+   * `data_sync_all`
    */
   type: 'data_sync_all';
+
+  /**
+   * Query param: The entity IDs to specify which entities' data to access. Provide
+   * exactly one entity ID per request; a maximum of one is accepted. Required when
+   * the connection has more than one entity — omitting it returns a `400`
+   * `invalid_request_error`. Optional for single-entity connections.
+   */
+  entity_ids?: Array<string>;
 }
 
 Jobs.Configuration = Configuration;
@@ -67,6 +83,7 @@ export declare namespace Jobs {
     Configuration as Configuration,
     type SandboxJobConfiguration as SandboxJobConfiguration,
     type ConfigurationRetrieveResponse as ConfigurationRetrieveResponse,
+    type ConfigurationRetrieveParams as ConfigurationRetrieveParams,
     type ConfigurationUpdateParams as ConfigurationUpdateParams,
   };
 }

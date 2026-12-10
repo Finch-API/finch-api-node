@@ -27,6 +27,7 @@ describe('resource individual', () => {
       client.sandbox.individual.update(
         'individual_id',
         {
+          entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
           dob: 'dob',
           emails: [{ data: 'data', type: 'work' }],
           encrypted_ssn: 'encrypted_ssn',
