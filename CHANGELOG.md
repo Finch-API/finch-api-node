@@ -1,5 +1,13 @@
 # Changelog
 
+## [10.9.1](https://github.com/Finch-API/finch-api-node/compare/v10.9.0...v10.9.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ci:** DEVOPS-483 Fix NPM Publish Runner ([#12](https://github.com/Finch-API/finch-api-node/issues/12)) ([2cf3661](https://github.com/Finch-API/finch-api-node/commit/2cf3661348cadf813333e59ff5158f4a26156511))
+* **ci:** restore hosted runner for npm provenance ([2cf3661](https://github.com/Finch-API/finch-api-node/commit/2cf3661348cadf813333e59ff5158f4a26156511))
+
 ## [10.9.0](https://github.com/Finch-API/finch-api-node/compare/v10.8.2...v10.9.0) (2026-12-09)
 
 
