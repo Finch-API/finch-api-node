@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.9.3](https://github.com/Finch-API/finch-api-node/compare/v10.9.2...v10.9.3) (2026-12-11)
+
+
+### Chores
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([83e6547](https://github.com/Finch-API/finch-api-node/commit/83e6547088b11b0a575c7b19f41c0ef68ee1a626))
+
 ## [10.9.2](https://github.com/Finch-API/finch-api-node/compare/v10.9.1...v10.9.2) (2026-12-10)
 
 
