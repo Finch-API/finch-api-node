@@ -1294,15 +1294,20 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     description: 'Unenroll individuals from a deduction or contribution',
     stainlessPath: '(resource) hris.benefits.individuals > (method) unenroll_many',
     qualified: 'client.hris.benefits.individuals.unenrollMany',
-    params: ['benefit_id: string;', 'entity_ids?: string[];', 'individual_ids?: string[];'],
+    params: [
+      'benefit_id: string;',
+      'entity_ids?: string[];',
+      'individual_ids?: string[];',
+      'individuals?: { individual_id: string; effective_date?: string; }[];',
+    ],
     response: '{ job_id: string; }',
     markdown:
-      "## unenroll_many\n\n`client.hris.benefits.individuals.unenrollMany(benefit_id: string, entity_ids?: string[], individual_ids?: string[]): { job_id: string; }`\n\n**delete** `/employer/benefits/{benefit_id}/individuals`\n\nUnenroll individuals from a deduction or contribution\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `individual_ids?: string[]`\n  Array of individual_ids to unenroll.\n\n### Returns\n\n- `{ job_id: string; }`\n\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany('benefit_id');\n\nconsole.log(unenrolledIndividualBenefitResponse);\n```",
+      "## unenroll_many\n\n`client.hris.benefits.individuals.unenrollMany(benefit_id: string, entity_ids?: string[], individual_ids?: string[], individuals?: { individual_id: string; effective_date?: string; }[]): { job_id: string; }`\n\n**delete** `/employer/benefits/{benefit_id}/individuals`\n\nUnenroll individuals from a deduction or contribution\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `individual_ids?: string[]`\n  Array of individual_ids to unenroll. Each unenroll takes effect right away.\n\n- `individuals?: { individual_id: string; effective_date?: string; }[]`\n  Array of individuals to unenroll, each with an optional effective date. Sending the same `individual_id` twice with different dates returns 400.\n\n### Returns\n\n- `{ job_id: string; }`\n\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany('benefit_id');\n\nconsole.log(unenrolledIndividualBenefitResponse);\n```",
     perLanguage: {
       go: {
         method: 'client.HRIS.Benefits.Individuals.UnenrollMany',
         example:
-          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tunenrolledIndividualBenefitResponse, err := client.HRIS.Benefits.Individuals.UnenrollMany(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualUnenrollManyParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", unenrolledIndividualBenefitResponse.JobID)\n}\n',
+          'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tunenrolledIndividualBenefitResponse, err := client.HRIS.Benefits.Individuals.UnenrollMany(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualUnenrollManyParams{\n\t\t\tIndividualIDs: finchgo.F([]string{"d02a6346-1f08-4312-a064-49ff3cafaa7a"}),\n\t\t},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", unenrolledIndividualBenefitResponse.JobID)\n}\n',
       },
       java: {
         method: 'hris().benefits().individuals().unenrollMany',
@@ -1317,7 +1322,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       python: {
         method: 'hris.benefits.individuals.unenroll_many',
         example:
-          'from finch import Finch\n\nclient = Finch(\n    access_token="My Access Token",\n)\nunenrolled_individual_benefit_response = client.hris.benefits.individuals.unenroll_many(\n    benefit_id="benefit_id",\n)\nprint(unenrolled_individual_benefit_response.job_id)',
+          'from finch import Finch\n\nclient = Finch(\n    access_token="My Access Token",\n)\nunenrolled_individual_benefit_response = client.hris.benefits.individuals.unenroll_many(\n    benefit_id="benefit_id",\n    individual_ids=["d02a6346-1f08-4312-a064-49ff3cafaa7a"],\n)\nprint(unenrolled_individual_benefit_response.job_id)',
       },
       ruby: {
         method: 'hris.benefits.individuals.unenroll_many',
@@ -1327,7 +1332,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       typescript: {
         method: 'client.hris.benefits.individuals.unenrollMany',
         example:
-          "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany(\n  'benefit_id',\n);\n\nconsole.log(unenrolledIndividualBenefitResponse.job_id);",
+          "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany(\n  'benefit_id',\n  { individual_ids: ['d02a6346-1f08-4312-a064-49ff3cafaa7a'] },\n);\n\nconsole.log(unenrolledIndividualBenefitResponse.job_id);",
       },
       http: {
         example:
