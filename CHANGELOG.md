@@ -1,5 +1,17 @@
 # Changelog
 
+## [10.10.0](https://github.com/Finch-API/finch-api-node/compare/v10.9.3...v10.10.0) (2026-12-17)
+
+
+### Features
+
+* **benefits:** don't reuse an unenroll task when the stop date changes - DDR-1360 ([397e72c](https://github.com/Finch-API/finch-api-node/commit/397e72c9d611aaab0a5c6a7b1b1303c2b49ddb60))
+
+
+### Chores
+
+* **api:** rebuild SDK ([eae39cf](https://github.com/Finch-API/finch-api-node/commit/eae39cfe54651ed77c7b3415133282c9eb328ad5))
+
 ## [10.9.3](https://github.com/Finch-API/finch-api-node/compare/v10.9.2...v10.9.3) (2026-12-17)
 
 
