@@ -114,7 +114,11 @@ describe('resource individuals', () => {
     await expect(
       client.hris.benefits.individuals.unenrollMany(
         'benefit_id',
-        { entity_ids: ['550e8400-e29b-41d4-a716-446655440000'], individual_ids: ['string'] },
+        {
+          entity_ids: ['550e8400-e29b-41d4-a716-446655440000'],
+          individual_ids: ['d02a6346-1f08-4312-a064-49ff3cafaa7a'],
+          individuals: [{ individual_id: 'individual_id', effective_date: '2019-12-27' }],
+        },
         { path: '/_stainless_unknown_path' },
       ),
     ).rejects.toThrow(Finch.NotFoundError);

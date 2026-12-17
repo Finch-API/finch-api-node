@@ -91,6 +91,11 @@ export class Individuals extends APIResource {
    * const unenrolledIndividualBenefitResponse =
    *   await client.hris.benefits.individuals.unenrollMany(
    *     'benefit_id',
+   *     {
+   *       individual_ids: [
+   *         'd02a6346-1f08-4312-a064-49ff3cafaa7a',
+   *       ],
+   *     },
    *   );
    * ```
    */
@@ -399,9 +404,38 @@ export interface IndividualUnenrollManyParams {
   entity_ids?: Array<string>;
 
   /**
-   * Body param: Array of individual_ids to unenroll.
+   * Body param: Array of individual_ids to unenroll. Each unenroll takes effect
+   * right away.
    */
   individual_ids?: Array<string>;
+
+  /**
+   * Body param: Array of individuals to unenroll, each with an optional effective
+   * date. Sending the same `individual_id` twice with different dates returns 400.
+   */
+  individuals?: Array<IndividualUnenrollManyParams.Individual>;
+}
+
+export namespace IndividualUnenrollManyParams {
+  export interface Individual {
+    /**
+     * Finch id of the individual to unenroll
+     */
+    individual_id: string;
+
+    /**
+     * The date the unenrollment will take effect. Missing, null, today or a past date
+     * unenrolls right away. On automated integrations, when every individual in the
+     * request shares one future date, the unenrollment is held until 00:00 UTC on that
+     * date. When a request mixes due-now and future dates, or uses different future
+     * dates, the future-dated individuals are unenrolled manually, as on assisted
+     * integrations; sandbox integrations return 400 instead. On assisted integrations,
+     * a future-dated unenrollment is worked right away, with the date entered as the
+     * stop date where the provider supports one, otherwise on that date. Automated
+     * integrations that process requests synchronously return 400 for a future date.
+     */
+    effective_date?: string | null;
+  }
 }
 
 export declare namespace Individuals {
