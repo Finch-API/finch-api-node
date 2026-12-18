@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.10.2](https://github.com/Finch-API/finch-api-node/compare/v10.10.1...v10.10.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* **workspace:** mark every internal package private with no engines, and generate new ones the same way - DNG-2389 ([611583a](https://github.com/Finch-API/finch-api-node/commit/611583a4bddf21731a477aa3ea9f3bc2ab7343a7))
+
 ## [10.10.1](https://github.com/Finch-API/finch-api-node/compare/v10.10.0...v10.10.1) (2026-12-18)
 
 
