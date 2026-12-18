@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.10.3](https://github.com/Finch-API/finch-api-node/compare/v10.10.2...v10.10.3) (2026-12-18)
+
+
+### Chores
+
+* **api:** rebuild SDK ([6ef3c6f](https://github.com/Finch-API/finch-api-node/commit/6ef3c6f0167175e5b49e7943733116e8e5c2c811))
+
 ## [10.10.2](https://github.com/Finch-API/finch-api-node/compare/v10.10.1...v10.10.2) (2026-12-18)
 
 
