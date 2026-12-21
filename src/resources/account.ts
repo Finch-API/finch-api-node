@@ -110,6 +110,14 @@ export interface Introspection {
   provider_id: string;
 
   /**
+   * The version of the provider associated with the `access_token`, when the
+   * provider has more than one. For `adp_workforce_now`: `next_gen` (ADP Workforce
+   * Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
+   * provider.
+   */
+  provider_version: string | null;
+
+  /**
    * @deprecated [DEPRECATED] Use `connection_id` to associate tokens with a Finch
    * connection instead of this account ID
    */
