@@ -115,7 +115,7 @@ export interface Introspection {
    * Now Cloud) or `current_gen` (classic ADP Workforce Now). `null` for every other
    * provider.
    */
-  provider_version: string | null;
+  provider_version: 'next_gen' | 'current_gen' | null;
 
   /**
    * @deprecated [DEPRECATED] Use `connection_id` to associate tokens with a Finch
