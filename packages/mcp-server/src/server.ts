@@ -29,7 +29,7 @@ export const newMcpServer = async ({
   new McpServer(
     {
       name: 'tryfinch_finch_api_api',
-      version: '10.10.2',
+      version: '10.10.3',
     },
     {
       instructions: await getInstructions({ stainlessApiKey, customInstructionsPath }),
