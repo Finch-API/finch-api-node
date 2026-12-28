@@ -1,5 +1,43 @@
 # Changelog
 
+## [10.11.0](https://github.com/Finch-API/finch-api-node/compare/v10.10.3...v10.11.0) (2026-12-28)
+
+
+### Features
+
+* **benefits:** allow a flat percent company match [DDR-1463] ([d1c3135](https://github.com/Finch-API/finch-api-node/commit/d1c3135a75c7cd588a15db1a9de5755216a90352))
+* **introspect:** return provider_version for adp wfn connections - DDR-1456 ([f45c9ce](https://github.com/Finch-API/finch-api-node/commit/f45c9ce7f797f894178898e9164d681ece9c0015))
+
+
+### Bug Fixes
+
+* **sdk:** stop node releases that carry no sdk change - DNG-3007 ([34224ee](https://github.com/Finch-API/finch-api-node/commit/34224ee4535dc5eb2e578ff24b9a1ec1227a74d4))
+* **zod:** bump zod to 4.6.7, past the dependabot advisory range - DNG-2383 ([c81a240](https://github.com/Finch-API/finch-api-node/commit/c81a240ab2255a591be9c695273fa3890517197c))
+
+
+### Chores
+
+* **api:** rebuild SDK ([5435b30](https://github.com/Finch-API/finch-api-node/commit/5435b30b1c206dc205bed16777e49824bd9e93b3))
+* **api:** rebuild SDK ([64beca3](https://github.com/Finch-API/finch-api-node/commit/64beca3255b8dd13aca49c5774d3d8889e3b4c03))
+* **api:** rebuild SDK ([0c2c396](https://github.com/Finch-API/finch-api-node/commit/0c2c396339fdbf299e00bdb212d1a2189565e1ed))
+* **api:** rebuild SDK ([bfd2080](https://github.com/Finch-API/finch-api-node/commit/bfd20802d15e809f3601e2190e0ac1749445f0dc))
+* **api:** rebuild SDK ([7914398](https://github.com/Finch-API/finch-api-node/commit/7914398c3cf0ec3ad11df01d1744eecb78a1ce27))
+* **api:** rebuild SDK ([cb99dd1](https://github.com/Finch-API/finch-api-node/commit/cb99dd19d2419b78bc93bf9924371b819bf1592b))
+* **api:** rebuild SDK ([3cae4ab](https://github.com/Finch-API/finch-api-node/commit/3cae4ab6a8fd826859c397498cd828b74d7e400d))
+* **api:** rebuild SDK ([5ff1393](https://github.com/Finch-API/finch-api-node/commit/5ff1393cc95c1ed61ab87ea34a9912c5f040a551))
+* **lint:** fail lint on a new namespace import, naming the last ones in production code - DNG-2829 ([f7b7a12](https://github.com/Finch-API/finch-api-node/commit/f7b7a12dc01edf2110fbdeb1f8010e7552d0cab4))
+* **spec:** move the spec package to lib/spec - DNG-2903 ([3dafe2e](https://github.com/Finch-API/finch-api-node/commit/3dafe2e3f698400f05457dea26fdfe749a68e48b))
+
+
+### Documentation
+
+* **spec:** describe assisted future-dated unenrolls as worked on their date - DDR-1460 ([6269f17](https://github.com/Finch-API/finch-api-node/commit/6269f17a639c494cc91e86e4acba302e8855ec3f))
+
+
+### Refactors
+
+* **introspect:** type provider_version as an enum - DDR-1456 ([bafa898](https://github.com/Finch-API/finch-api-node/commit/bafa89847dd971772a1fe795ec1aedec0012c7b6))
+
 ## [10.10.3](https://github.com/Finch-API/finch-api-node/compare/v10.10.2...v10.10.3) (2026-12-18)
 
 
