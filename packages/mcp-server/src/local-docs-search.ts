@@ -69,6 +69,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\tcreateAccessTokenResponse, err := client.AccessTokens.New(context.TODO(), finchgo.AccessTokenNewParams{\n\t\tCode: finchgo.F("code"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", createAccessTokenResponse.ConnectionID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/auth/token \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "code": "code"\n        }\'',
+      },
       java: {
         method: 'accessTokens().create',
         example:
@@ -94,10 +98,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst createAccessTokenResponse = await client.accessTokens.create({ code: 'code' });\n\nconsole.log(createAccessTokenResponse.connection_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/auth/token \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "code": "code"\n        }\'',
-      },
     },
   },
   {
@@ -118,6 +118,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Company.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tcompany, err := client.HRIS.Company.Get(context.TODO(), finchgo.HRISCompanyGetParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", company.ID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/company \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().company().retrieve',
@@ -143,10 +147,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.hris.company.retrieve',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst company = await client.hris.company.retrieve();\n\nconsole.log(company.id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/company \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -177,6 +177,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.PayStatementItem.List(context.TODO(), finchgo.HRISPayStatementItemListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement-item \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'hris().payStatementItem().list',
         example:
@@ -201,10 +205,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.hris.payStatementItem.list',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const payStatementItemListResponse of client.hris.payStatementItem.list()) {\n  console.log(payStatementItemListResponse.attributes);\n}",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement-item \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -235,6 +235,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\trule, err := client.HRIS.PayStatementItem.Rules.New(context.TODO(), finchgo.HRISPayStatementItemRuleNewParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", rule.ID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement-item/rule \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'hris().payStatementItem().rules().create',
         example:
@@ -260,10 +264,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst rule = await client.hris.payStatementItem.rules.create();\n\nconsole.log(rule.id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement-item/rule \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -284,6 +284,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.PayStatementItem.Rules.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.PayStatementItem.Rules.List(context.TODO(), finchgo.HRISPayStatementItemRuleListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement-item/rule \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().payStatementItem().rules().list',
@@ -310,10 +314,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const ruleListResponse of client.hris.payStatementItem.rules.list()) {\n  console.log(ruleListResponse.id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement-item/rule \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -334,6 +334,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.PayStatementItem.Rules.Update',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\trule, err := client.HRIS.PayStatementItem.Rules.Update(\n\t\tcontext.TODO(),\n\t\t"rule_id",\n\t\tfinchgo.HRISPayStatementItemRuleUpdateParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", rule.ID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement-item/rule/$RULE_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().payStatementItem().rules().update',
@@ -360,10 +364,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst rule = await client.hris.payStatementItem.rules.update('rule_id');\n\nconsole.log(rule.id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement-item/rule/$RULE_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -384,6 +384,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.PayStatementItem.Rules.Delete',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\trule, err := client.HRIS.PayStatementItem.Rules.Delete(\n\t\tcontext.TODO(),\n\t\t"rule_id",\n\t\tfinchgo.HRISPayStatementItemRuleDeleteParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", rule.ID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement-item/rule/$RULE_ID \\\n    -X DELETE \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().payStatementItem().rules().delete',
@@ -410,10 +414,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst rule = await client.hris.payStatementItem.rules.delete('rule_id');\n\nconsole.log(rule.id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement-item/rule/$RULE_ID \\\n    -X DELETE \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -434,6 +434,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Directory.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Directory.List(context.TODO(), finchgo.HRISDirectoryListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/directory \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().directory().list',
@@ -459,10 +463,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.hris.directory.list',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const individualInDirectory of client.hris.directory.list()) {\n  console.log(individualInDirectory.id);\n}",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/directory \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -530,6 +530,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Individuals.GetMany(context.TODO(), finchgo.HRISIndividualGetManyParams{\n\t\tRequests: finchgo.F([]finchgo.HRISIndividualGetManyParamsRequest{{\n\t\t\tIndividualID: finchgo.F("individual_id"),\n\t\t}}),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/individual \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "individual_id": "individual_id"\n            }\n          ]\n        }\'',
+      },
       java: {
         method: 'hris().individuals().retrieveMany',
         example:
@@ -555,10 +559,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const individualResponse of client.hris.individuals.retrieveMany({\n  requests: [{ individual_id: 'individual_id' }],\n})) {\n  console.log(individualResponse.individual_id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/individual \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "individual_id": "individual_id"\n            }\n          ]\n        }\'',
-      },
     },
   },
   {
@@ -579,6 +579,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Employments.GetMany',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Employments.GetMany(context.TODO(), finchgo.HRISEmploymentGetManyParams{\n\t\tRequests: finchgo.F([]finchgo.HRISEmploymentGetManyParamsRequest{{\n\t\t\tIndividualID: finchgo.F("individual_id"),\n\t\t}}),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/employment \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "individual_id": "individual_id"\n            }\n          ]\n        }\'',
       },
       java: {
         method: 'hris().employments().retrieveMany',
@@ -605,10 +609,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const employmentDataResponse of client.hris.employments.retrieveMany({\n  requests: [{ individual_id: 'individual_id' }],\n})) {\n  console.log(employmentDataResponse.individual_id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/employment \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "individual_id": "individual_id"\n            }\n          ]\n        }\'',
-      },
     },
   },
   {
@@ -629,6 +629,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Payments.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\t"time"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Payments.List(context.TODO(), finchgo.HRISPaymentListParams{\n\t\tEndDate:   finchgo.F(time.Now()),\n\t\tStartDate: finchgo.F(time.Now()),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/payment \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().payments().list',
@@ -655,10 +659,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const payment of client.hris.payments.list({\n  end_date: '2021-01-01',\n  start_date: '2021-01-01',\n})) {\n  console.log(payment.id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/payment \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -684,6 +684,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.PayStatements.GetMany(context.TODO(), finchgo.HRISPayStatementGetManyParams{\n\t\tRequests: finchgo.F([]finchgo.HRISPayStatementGetManyParamsRequest{{\n\t\t\tPaymentID: finchgo.F("fc8b024e-d373-4c9c-80fc-f1625383d142"),\n\t\t\tLimit:     finchgo.F(int64(100)),\n\t\t\tOffset:    finchgo.F(int64(0)),\n\t\t}}),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-statement \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "payment_id": "fc8b024e-d373-4c9c-80fc-f1625383d142",\n              "limit": 100,\n              "offset": 0\n            }\n          ]\n        }\'',
+      },
       java: {
         method: 'hris().payStatements().retrieveMany',
         example:
@@ -708,10 +712,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.hris.payStatements.retrieveMany',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const payStatementResponse of client.hris.payStatements.retrieveMany({\n  requests: [\n    {\n      payment_id: 'fc8b024e-d373-4c9c-80fc-f1625383d142',\n      limit: 100,\n      offset: 0,\n    },\n  ],\n})) {\n  console.log(payStatementResponse.payment_id);\n}",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-statement \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "requests": [\n            {\n              "payment_id": "fc8b024e-d373-4c9c-80fc-f1625383d142",\n              "limit": 100,\n              "offset": 0\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -741,6 +741,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tdocuments, err := client.HRIS.Documents.List(context.TODO(), finchgo.HRISDocumentListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", documents.Documents)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/documents \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'hris().documents().list',
         example:
@@ -766,10 +770,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst documents = await client.hris.documents.list();\n\nconsole.log(documents.documents);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/documents \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -791,6 +791,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Documents.Retreive',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tresponse, err := client.HRIS.Documents.Retreive(\n\t\tcontext.TODO(),\n\t\t"document_id",\n\t\tfinchgo.HRISDocumentRetreiveParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/documents/$DOCUMENT_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().documents().retreive',
@@ -817,10 +821,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst response = await client.hris.documents.retreive('document_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/documents/$DOCUMENT_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -833,14 +833,18 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     qualified: 'client.hris.benefits.list',
     params: ['entity_ids?: string[];'],
     response:
-      "{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }; }",
+      "{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }; }",
     markdown:
-      "## list\n\n`client.hris.benefits.list(entity_ids?: string[]): { benefit_id: string; description: string; frequency: benefit_frequency; type: benefit_type; company_contribution?: object; }`\n\n**get** `/employer/benefits`\n\nList all company-wide deductions and contributions.\n\n### Parameters\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n### Returns\n\n- `{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }; }`\n\n  - `benefit_id: string`\n  - `description: string`\n  - `frequency: 'every_paycheck' | 'monthly' | 'one_time'`\n  - `type: string`\n  - `company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\n// Automatically fetches more pages as needed.\nfor await (const companyBenefit of client.hris.benefits.list()) {\n  console.log(companyBenefit);\n}\n```",
+      "## list\n\n`client.hris.benefits.list(entity_ids?: string[]): { benefit_id: string; description: string; frequency: benefit_frequency; type: benefit_type; company_contribution?: object; }`\n\n**get** `/employer/benefits`\n\nList all company-wide deductions and contributions.\n\n### Parameters\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n### Returns\n\n- `{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }; }`\n\n  - `benefit_id: string`\n  - `description: string`\n  - `frequency: 'every_paycheck' | 'monthly' | 'one_time'`\n  - `type: string`\n  - `company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\n// Automatically fetches more pages as needed.\nfor await (const companyBenefit of client.hris.benefits.list()) {\n  console.log(companyBenefit);\n}\n```",
     perLanguage: {
       go: {
         method: 'client.HRIS.Benefits.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Benefits.List(context.TODO(), finchgo.HRISBenefitListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().list',
@@ -867,10 +871,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const companyBenefit of client.hris.benefits.list()) {\n  console.log(companyBenefit.benefit_id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -884,19 +884,23 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     qualified: 'client.hris.benefits.create',
     params: [
       'entity_ids?: string[];',
-      "company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; };",
+      "company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; };",
       'description?: string;',
       "frequency?: 'every_paycheck' | 'monthly' | 'one_time';",
       'type?: string;',
     ],
     response: '{ benefit_id: string; job_id: string; }',
     markdown:
-      "## create\n\n`client.hris.benefits.create(entity_ids?: string[], company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }, description?: string, frequency?: 'every_paycheck' | 'monthly' | 'one_time', type?: string): { benefit_id: string; job_id: string; }`\n\n**post** `/employer/benefits`\n\nCreates a new company-wide deduction or contribution. Please use the `/providers` endpoint to view available types for each provider.\n\n### Parameters\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }`\n  The company match for this benefit.\n  - `tiers: { match: number; threshold: number; }[]`\n  - `type: 'match'`\n\n- `description?: string`\n  Name of the benefit as it appears in the provider and pay statements. Recommend limiting this to <30 characters due to limitations in specific providers (e.g. Justworks).\n\n- `frequency?: 'every_paycheck' | 'monthly' | 'one_time'`\n  The frequency of the benefit deduction/contribution.\n\n- `type?: string`\n  Type of benefit.\n\n### Returns\n\n- `{ benefit_id: string; job_id: string; }`\n\n  - `benefit_id: string`\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst createCompanyBenefitsResponse = await client.hris.benefits.create();\n\nconsole.log(createCompanyBenefitsResponse);\n```",
+      "## create\n\n`client.hris.benefits.create(entity_ids?: string[], company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }, description?: string, frequency?: 'every_paycheck' | 'monthly' | 'one_time', type?: string): { benefit_id: string; job_id: string; }`\n\n**post** `/employer/benefits`\n\nCreates a new company-wide deduction or contribution. Please use the `/providers` endpoint to view available types for each provider.\n\n### Parameters\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }`\n  The company match for this benefit.\n  - `type: 'match' | 'percent'`\n    Company match type. Supported values: \"match\" (a formula with tiers) or \"percent\" (a flat percent of pay).\n  - `amount?: number`\n    Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not used for type=match.\n  - `tiers?: { match: number; threshold: number; }[]`\n    Required when type=match. Not used for type=percent.\n\n- `description?: string`\n  Name of the benefit as it appears in the provider and pay statements. Recommend limiting this to <30 characters due to limitations in specific providers (e.g. Justworks).\n\n- `frequency?: 'every_paycheck' | 'monthly' | 'one_time'`\n  The frequency of the benefit deduction/contribution.\n\n- `type?: string`\n  Type of benefit.\n\n### Returns\n\n- `{ benefit_id: string; job_id: string; }`\n\n  - `benefit_id: string`\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst createCompanyBenefitsResponse = await client.hris.benefits.create();\n\nconsole.log(createCompanyBenefitsResponse);\n```",
     perLanguage: {
       go: {
         method: 'client.HRIS.Benefits.New',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tcreateCompanyBenefitsResponse, err := client.HRIS.Benefits.New(context.TODO(), finchgo.HRISBenefitNewParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", createCompanyBenefitsResponse.BenefitID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().create',
@@ -923,10 +927,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst createCompanyBenefitsResponse = await client.hris.benefits.create();\n\nconsole.log(createCompanyBenefitsResponse.benefit_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -939,14 +939,18 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     qualified: 'client.hris.benefits.retrieve',
     params: ['benefit_id: string;', 'entity_ids?: string[];'],
     response:
-      "{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }; }",
+      "{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }; }",
     markdown:
-      "## retrieve\n\n`client.hris.benefits.retrieve(benefit_id: string, entity_ids?: string[]): { benefit_id: string; description: string; frequency: benefit_frequency; type: benefit_type; company_contribution?: object; }`\n\n**get** `/employer/benefits/{benefit_id}`\n\nLists deductions and contributions information for a given item\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n### Returns\n\n- `{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }; }`\n\n  - `benefit_id: string`\n  - `description: string`\n  - `frequency: 'every_paycheck' | 'monthly' | 'one_time'`\n  - `type: string`\n  - `company_contribution?: { tiers: { match: number; threshold: number; }[]; type: 'match'; }`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst companyBenefit = await client.hris.benefits.retrieve('benefit_id');\n\nconsole.log(companyBenefit);\n```",
+      "## retrieve\n\n`client.hris.benefits.retrieve(benefit_id: string, entity_ids?: string[]): { benefit_id: string; description: string; frequency: benefit_frequency; type: benefit_type; company_contribution?: object; }`\n\n**get** `/employer/benefits/{benefit_id}`\n\nLists deductions and contributions information for a given item\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n### Returns\n\n- `{ benefit_id: string; description: string; frequency: 'every_paycheck' | 'monthly' | 'one_time'; type: string; company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }; }`\n\n  - `benefit_id: string`\n  - `description: string`\n  - `frequency: 'every_paycheck' | 'monthly' | 'one_time'`\n  - `type: string`\n  - `company_contribution?: { type: 'match' | 'percent'; amount?: number; tiers?: { match: number; threshold: number; }[]; }`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst companyBenefit = await client.hris.benefits.retrieve('benefit_id');\n\nconsole.log(companyBenefit);\n```",
     perLanguage: {
       go: {
         method: 'client.HRIS.Benefits.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tcompanyBenefit, err := client.HRIS.Benefits.Get(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitGetParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", companyBenefit.BenefitID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().retrieve',
@@ -973,10 +977,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst companyBenefit = await client.hris.benefits.retrieve('benefit_id');\n\nconsole.log(companyBenefit.benefit_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -996,6 +996,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Benefits.Update',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tupdateCompanyBenefitResponse, err := client.HRIS.Benefits.Update(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitUpdateParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", updateCompanyBenefitResponse.BenefitID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().update',
@@ -1022,10 +1026,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst updateCompanyBenefitResponse = await client.hris.benefits.update('benefit_id');\n\nconsole.log(updateCompanyBenefitResponse.benefit_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1046,6 +1046,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Benefits.ListSupportedBenefits',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Benefits.ListSupportedBenefits(context.TODO(), finchgo.HRISBenefitListSupportedBenefitsParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/meta \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().listSupportedBenefits',
@@ -1071,10 +1075,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.hris.benefits.listSupportedBenefits',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const supportedBenefit of client.hris.benefits.listSupportedBenefits()) {\n  console.log(supportedBenefit.annual_maximum);\n}",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/meta \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -1102,6 +1102,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tregisterCompanyBenefitResponse, err := client.HRIS.Benefits.Register(context.TODO(), finchgo.HRISBenefitRegisterParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", registerCompanyBenefitResponse.BenefitID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/register \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'hris().benefits().register',
         example:
@@ -1127,10 +1131,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst registerCompanyBenefitResponse = await client.hris.benefits.register();\n\nconsole.log(registerCompanyBenefitResponse.benefit_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/register \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1150,6 +1150,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Benefits.Individuals.EnrolledIDs',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tresponse, err := client.HRIS.Benefits.Individuals.EnrolledIDs(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualEnrolledIDsParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response.BenefitID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/enrolled \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().individuals().enrolledIds',
@@ -1176,10 +1180,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst response = await client.hris.benefits.individuals.enrolledIDs('benefit_id');\n\nconsole.log(response.benefit_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/enrolled \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1200,6 +1200,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Benefits.Individuals.GetManyBenefits',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.HRIS.Benefits.Individuals.GetManyBenefits(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualGetManyBenefitsParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().individuals().retrieveManyBenefits',
@@ -1226,10 +1230,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const individualBenefit of client.hris.benefits.individuals.retrieveManyBenefits(\n  'benefit_id',\n)) {\n  console.log(individualBenefit.individual_id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1254,6 +1254,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.HRIS.Benefits.Individuals.EnrollMany',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tenrolledIndividualBenefitResponse, err := client.HRIS.Benefits.Individuals.EnrollMany(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualEnrollManyParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", enrolledIndividualBenefitResponse.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().individuals().enrollMany',
@@ -1280,10 +1284,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst enrolledIndividualBenefitResponse = await client.hris.benefits.individuals.enrollMany(\n  'benefit_id',\n);\n\nconsole.log(enrolledIndividualBenefitResponse.job_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1302,12 +1302,16 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     ],
     response: '{ job_id: string; }',
     markdown:
-      "## unenroll_many\n\n`client.hris.benefits.individuals.unenrollMany(benefit_id: string, entity_ids?: string[], individual_ids?: string[], individuals?: { individual_id: string; effective_date?: string; }[]): { job_id: string; }`\n\n**delete** `/employer/benefits/{benefit_id}/individuals`\n\nUnenroll individuals from a deduction or contribution\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `individual_ids?: string[]`\n  Array of individual_ids to unenroll. Each unenroll takes effect right away.\n\n- `individuals?: { individual_id: string; effective_date?: string; }[]`\n  Array of individuals to unenroll, each with an optional effective date. Sending the same `individual_id` twice with different dates returns 400.\n\n### Returns\n\n- `{ job_id: string; }`\n\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany('benefit_id');\n\nconsole.log(unenrolledIndividualBenefitResponse);\n```",
+      "## unenroll_many\n\n`client.hris.benefits.individuals.unenrollMany(benefit_id: string, entity_ids?: string[], individual_ids?: string[], individuals?: { individual_id: string; effective_date?: string; }[]): { job_id: string; }`\n\n**delete** `/employer/benefits/{benefit_id}/individuals`\n\nUnenroll individuals from a deduction or contribution\n\n### Parameters\n\n- `benefit_id: string`\n\n- `entity_ids?: string[]`\n  The entity IDs to specify which entities' data to access. Provide exactly one entity ID per request; a maximum of one is accepted. Required when the connection has more than one entity — omitting it returns a `400` `invalid_request_error`. Optional for single-entity connections.\n\n- `individual_ids?: string[]`\n  Array of individual_ids to unenroll, without an effective date: each one is processed as soon as Finch receives it. To set an effective date, send `individuals` instead.\n\n- `individuals?: { individual_id: string; effective_date?: string; }[]`\n  Array of individuals to unenroll, each with an optional effective date. Sending the same `individual_id` twice with different dates returns 400.\n\n### Returns\n\n- `{ job_id: string; }`\n\n  - `job_id: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany('benefit_id');\n\nconsole.log(unenrolledIndividualBenefitResponse);\n```",
     perLanguage: {
       go: {
         method: 'client.HRIS.Benefits.Individuals.UnenrollMany',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tunenrolledIndividualBenefitResponse, err := client.HRIS.Benefits.Individuals.UnenrollMany(\n\t\tcontext.TODO(),\n\t\t"benefit_id",\n\t\tfinchgo.HRISBenefitIndividualUnenrollManyParams{\n\t\t\tIndividualIDs: finchgo.F([]string{"d02a6346-1f08-4312-a064-49ff3cafaa7a"}),\n\t\t},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", unenrolledIndividualBenefitResponse.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -X DELETE \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'hris().benefits().individuals().unenrollMany',
@@ -1334,10 +1338,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst unenrolledIndividualBenefitResponse = await client.hris.benefits.individuals.unenrollMany(\n  'benefit_id',\n  { individual_ids: ['d02a6346-1f08-4312-a064-49ff3cafaa7a'] },\n);\n\nconsole.log(unenrolledIndividualBenefitResponse.job_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/benefits/$BENEFIT_ID/individuals \\\n    -X DELETE \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1357,6 +1357,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Providers.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\tpage, err := client.Providers.List(context.TODO())\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/providers \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'providers().list',
@@ -1383,10 +1387,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\n// Automatically fetches more pages as needed.\nfor await (const providerListResponse of client.providers.list()) {\n  console.log(providerListResponse.id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/providers \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1398,14 +1398,18 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     stainlessPath: '(resource) account > (method) introspect',
     qualified: 'client.account.introspect',
     response:
-      "{ id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; account_id?: string; authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: connection_status_type; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: { id: string; name: string; source_id: string; status: string; }[]; manual?: boolean; payroll_provider_id?: string; username?: string; }",
+      "{ id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; provider_version: 'next_gen' | 'current_gen'; account_id?: string; authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: connection_status_type; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: { id: string; name: string; source_id: string; status: string; }[]; manual?: boolean; payroll_provider_id?: string; username?: string; }",
     markdown:
-      "## introspect\n\n`client.account.introspect(): { id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: object; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; account_id?: string; authentication_methods?: object[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: object[]; manual?: boolean; payroll_provider_id?: string; username?: string; }`\n\n**get** `/introspect`\n\nRead account information associated with an `access_token`\n\n### Returns\n\n- `{ id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; account_id?: string; authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: connection_status_type; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: { id: string; name: string; source_id: string; status: string; }[]; manual?: boolean; payroll_provider_id?: string; username?: string; }`\n\n  - `id: string`\n  - `client_id: string`\n  - `client_type: 'development' | 'production' | 'sandbox'`\n  - `connection_id: string`\n  - `connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }`\n  - `connection_type: 'finch' | 'provider'`\n  - `products: string[]`\n  - `provider_id: string`\n  - `account_id?: string`\n  - `authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]`\n  - `company_id?: string`\n  - `customer_email?: string`\n  - `customer_id?: string`\n  - `customer_name?: string`\n  - `entities?: { id: string; name: string; source_id: string; status: string; }[]`\n  - `manual?: boolean`\n  - `payroll_provider_id?: string`\n  - `username?: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst introspection = await client.account.introspect();\n\nconsole.log(introspection);\n```",
+      "## introspect\n\n`client.account.introspect(): { id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: object; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; provider_version: 'next_gen' | 'current_gen'; account_id?: string; authentication_methods?: object[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: object[]; manual?: boolean; payroll_provider_id?: string; username?: string; }`\n\n**get** `/introspect`\n\nRead account information associated with an `access_token`\n\n### Returns\n\n- `{ id: string; client_id: string; client_type: 'development' | 'production' | 'sandbox'; connection_id: string; connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; connection_type: 'finch' | 'provider'; products: string[]; provider_id: string; provider_version: 'next_gen' | 'current_gen'; account_id?: string; authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: connection_status_type; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]; company_id?: string; customer_email?: string; customer_id?: string; customer_name?: string; entities?: { id: string; name: string; source_id: string; status: string; }[]; manual?: boolean; payroll_provider_id?: string; username?: string; }`\n\n  - `id: string`\n  - `client_id: string`\n  - `client_type: 'development' | 'production' | 'sandbox'`\n  - `connection_id: string`\n  - `connection_status: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }`\n  - `connection_type: 'finch' | 'provider'`\n  - `products: string[]`\n  - `provider_id: string`\n  - `provider_version: 'next_gen' | 'current_gen'`\n  - `account_id?: string`\n  - `authentication_methods?: { type: 'assisted' | 'credential' | 'api_token' | 'api_credential' | 'oauth'; connection_status?: { status: 'pending' | 'processing' | 'connected' | 'error_no_account_setup' | 'error_permissions' | 'reauth'; last_successful_sync?: string | string; message?: string; }; products?: string[]; }[]`\n  - `company_id?: string`\n  - `customer_email?: string`\n  - `customer_id?: string`\n  - `customer_name?: string`\n  - `entities?: { id: string; name: string; source_id: string; status: string; }[]`\n  - `manual?: boolean`\n  - `payroll_provider_id?: string`\n  - `username?: string`\n\n### Example\n\n```typescript\nimport Finch from '@tryfinch/finch-api';\n\nconst client = new Finch();\n\nconst introspection = await client.account.introspect();\n\nconsole.log(introspection);\n```",
     perLanguage: {
       go: {
         method: 'client.Account.Introspect',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tintrospection, err := client.Account.Introspect(context.TODO())\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", introspection.ID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/introspect \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'account().introspect',
@@ -1432,10 +1436,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst introspection = await client.account.introspect();\n\nconsole.log(introspection.id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/introspect \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1454,6 +1454,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Account.Disconnect',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tdisconnectResponse, err := client.Account.Disconnect(context.TODO())\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", disconnectResponse.Status)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/disconnect \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'account().disconnect',
@@ -1480,10 +1484,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst disconnectResponse = await client.account.disconnect();\n\nconsole.log(disconnectResponse.status);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/disconnect \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1504,6 +1504,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Account.DisconnectEntity',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tdisconnectEntityResponse, err := client.Account.DisconnectEntity(context.TODO(), finchgo.AccountDisconnectEntityParams{\n\t\tEntityIDs: finchgo.F([]string{"3c90c3cc-0d44-4b50-8888-8dd25736052a", "5e6f7a8b-9c10-4d11-a12b-c13d14e15f16"}),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", disconnectEntityResponse.Status)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/disconnect-entity \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "entity_ids": [\n            "3c90c3cc-0d44-4b50-8888-8dd25736052a",\n            "5e6f7a8b-9c10-4d11-a12b-c13d14e15f16"\n          ]\n        }\'',
       },
       java: {
         method: 'account().disconnectEntity',
@@ -1529,10 +1533,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.account.disconnectEntity',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst disconnectEntityResponse = await client.account.disconnectEntity({\n  entity_ids: ['3c90c3cc-0d44-4b50-8888-8dd25736052a', '5e6f7a8b-9c10-4d11-a12b-c13d14e15f16'],\n});\n\nconsole.log(disconnectEntityResponse.status);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/disconnect-entity \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "entity_ids": [\n            "3c90c3cc-0d44-4b50-8888-8dd25736052a",\n            "5e6f7a8b-9c10-4d11-a12b-c13d14e15f16"\n          ]\n        }\'',
       },
     },
   },
@@ -1563,6 +1563,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tresponse, err := client.RequestForwarding.Forward(context.TODO(), finchgo.RequestForwardingForwardParams{\n\t\tMethod: finchgo.F("method"),\n\t\tRoute:  finchgo.F("route"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response.Request)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/forward \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "method": "method",\n          "route": "route"\n        }\'',
+      },
       java: {
         method: 'requestForwarding().forward',
         example:
@@ -1588,10 +1592,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst response = await client.requestForwarding.forward({ method: 'method', route: 'route' });\n\nconsole.log(response.request);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/forward \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "method": "method",\n          "route": "route"\n        }\'',
-      },
     },
   },
   {
@@ -1613,6 +1613,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Jobs.Automated.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tautomateds, err := client.Jobs.Automated.List(context.TODO(), finchgo.JobAutomatedListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", automateds.Data)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/jobs/automated \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'jobs().automated().list',
@@ -1639,10 +1643,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst automateds = await client.jobs.automated.list();\n\nconsole.log(automateds.data);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/jobs/automated \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1665,6 +1665,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Jobs.Automated.New',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tautomated, err := client.Jobs.Automated.New(context.TODO(), finchgo.JobAutomatedNewParamsDataSyncAll{\n\t\tType: finchgo.F(finchgo.JobAutomatedNewParamsDataSyncAllTypeDataSyncAll),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", automated.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/jobs/automated \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "type": "data_sync_all"\n        }\'',
       },
       java: {
         method: 'jobs().automated().create',
@@ -1691,10 +1695,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst automated = await client.jobs.automated.create({ type: 'data_sync_all' });\n\nconsole.log(automated.job_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/jobs/automated \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "type": "data_sync_all"\n        }\'',
-      },
     },
   },
   {
@@ -1715,6 +1715,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Jobs.Automated.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tautomatedAsyncJob, err := client.Jobs.Automated.Get(\n\t\tcontext.TODO(),\n\t\t"job_id",\n\t\tfinchgo.JobAutomatedGetParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", automatedAsyncJob.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/jobs/automated/$JOB_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'jobs().automated().retrieve',
@@ -1741,10 +1745,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst automatedAsyncJob = await client.jobs.automated.retrieve('job_id');\n\nconsole.log(automatedAsyncJob.job_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/jobs/automated/$JOB_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -1766,6 +1766,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Jobs.Manual.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tmanualAsyncJob, err := client.Jobs.Manual.Get(\n\t\tcontext.TODO(),\n\t\t"job_id",\n\t\tfinchgo.JobManualGetParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", manualAsyncJob.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/jobs/manual/$JOB_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'jobs().manual().retrieve',
@@ -1791,10 +1795,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.jobs.manual.retrieve',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst manualAsyncJob = await client.jobs.manual.retrieve('job_id');\n\nconsole.log(manualAsyncJob.job_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/jobs/manual/$JOB_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -1822,6 +1822,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\tconnection, err := client.Sandbox.Connections.New(context.TODO(), finchgo.SandboxConnectionNewParams{\n\t\tProviderID: finchgo.F("provider_id"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", connection.AccountID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/connections \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "provider_id": "provider_id"\n        }\'',
+      },
       java: {
         method: 'sandbox().connections().create',
         example:
@@ -1846,10 +1850,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.connections.create',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  clientID: process.env['FINCH_CLIENT_ID'], // This is the default and can be omitted\n  clientSecret: process.env['FINCH_CLIENT_SECRET'], // This is the default and can be omitted\n});\n\nconst connection = await client.sandbox.connections.create({ provider_id: 'provider_id' });\n\nconsole.log(connection.account_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/connections \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "provider_id": "provider_id"\n        }\'',
       },
     },
   },
@@ -1877,6 +1877,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\taccount, err := client.Sandbox.Connections.Accounts.New(context.TODO(), finchgo.SandboxConnectionAccountNewParams{\n\t\tCompanyID:  finchgo.F("182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"),\n\t\tProviderID: finchgo.F("provider_id"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", account.AccountID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/connections/accounts \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "company_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",\n          "provider_id": "provider_id"\n        }\'',
+      },
       java: {
         method: 'sandbox().connections().accounts().create',
         example:
@@ -1901,10 +1905,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.connections.accounts.create',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  clientID: process.env['FINCH_CLIENT_ID'], // This is the default and can be omitted\n  clientSecret: process.env['FINCH_CLIENT_SECRET'], // This is the default and can be omitted\n});\n\nconst account = await client.sandbox.connections.accounts.create({\n  company_id: '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',\n  provider_id: 'provider_id',\n});\n\nconsole.log(account.account_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/connections/accounts \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "company_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",\n          "provider_id": "provider_id"\n        }\'',
       },
     },
   },
@@ -1931,6 +1931,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n\t"github.com/Finch-API/finch-api-go/v2/shared"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\taccount, err := client.Sandbox.Connections.Accounts.Update(context.TODO(), finchgo.SandboxConnectionAccountUpdateParams{\n\t\tConnectionStatus: finchgo.F(shared.ConnectionStatusTypeReauth),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", account.AccountID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/connections/accounts \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'sandbox().connections().accounts().update',
         example:
@@ -1955,10 +1959,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.connections.accounts.update',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst account = await client.sandbox.connections.accounts.update({ connection_status: 'reauth' });\n\nconsole.log(account.account_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/connections/accounts \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -1991,6 +1991,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tcompany, err := client.Sandbox.Company.Update(context.TODO(), finchgo.SandboxCompanyUpdateParams{\n\t\tAccounts:    finchgo.F([]finchgo.SandboxCompanyUpdateParamsAccount{{}}),\n\t\tDepartments: finchgo.F([]finchgo.SandboxCompanyUpdateParamsDepartment{{}}),\n\t\tEin:         finchgo.F("ein"),\n\t\tEntity:      finchgo.F(finchgo.SandboxCompanyUpdateParamsEntity{}),\n\t\tLegalName:   finchgo.F("legal_name"),\n\t\tLocations: finchgo.F([]finchgo.LocationParam{{\n\t\t\tCity:       finchgo.F("city"),\n\t\t\tCountry:    finchgo.F("country"),\n\t\t\tLine1:      finchgo.F("line1"),\n\t\t\tLine2:      finchgo.F("line2"),\n\t\t\tPostalCode: finchgo.F("postal_code"),\n\t\t\tState:      finchgo.F("state"),\n\t\t}}),\n\t\tPrimaryEmail:       finchgo.F("dev@stainless.com"),\n\t\tPrimaryPhoneNumber: finchgo.F("primary_phone_number"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", company.Accounts)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/company \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "accounts": [\n            {}\n          ],\n          "departments": [\n            {}\n          ],\n          "ein": "ein",\n          "entity": {},\n          "legal_name": "legal_name",\n          "locations": [\n            {\n              "city": "city",\n              "country": "country",\n              "line1": "line1",\n              "line2": "line2",\n              "postal_code": "postal_code",\n              "state": "state"\n            }\n          ],\n          "primary_email": "dev@stainless.com",\n          "primary_phone_number": "primary_phone_number"\n        }\'',
+      },
       java: {
         method: 'sandbox().company().update',
         example:
@@ -2016,10 +2020,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst company = await client.sandbox.company.update({\n  accounts: [{}],\n  departments: [{}],\n  ein: 'ein',\n  entity: {},\n  legal_name: 'legal_name',\n  locations: [\n    {\n      city: 'city',\n      country: 'country',\n      line1: 'line1',\n      line2: 'line2',\n      postal_code: 'postal_code',\n      state: 'state',\n    },\n  ],\n  primary_email: 'dev@stainless.com',\n  primary_phone_number: 'primary_phone_number',\n});\n\nconsole.log(company.accounts);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/company \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "accounts": [\n            {}\n          ],\n          "departments": [\n            {}\n          ],\n          "ein": "ein",\n          "entity": {},\n          "legal_name": "legal_name",\n          "locations": [\n            {\n              "city": "city",\n              "country": "country",\n              "line1": "line1",\n              "line2": "line2",\n              "postal_code": "postal_code",\n              "state": "state"\n            }\n          ],\n          "primary_email": "dev@stainless.com",\n          "primary_phone_number": "primary_phone_number"\n        }\'',
-      },
     },
   },
   {
@@ -2042,6 +2042,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Sandbox.Directory.New',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tdirectories, err := client.Sandbox.Directory.New(context.TODO(), finchgo.SandboxDirectoryNewParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", directories)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/directory \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'sandbox().directory().create',
@@ -2067,10 +2071,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.directory.create',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst directories = await client.sandbox.directory.create();\n\nconsole.log(directories);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/directory \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -2109,6 +2109,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tindividual, err := client.Sandbox.Individual.Update(\n\t\tcontext.TODO(),\n\t\t"individual_id",\n\t\tfinchgo.SandboxIndividualUpdateParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", individual.ID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/individual/$INDIVIDUAL_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'sandbox().individual().update',
         example:
@@ -2133,10 +2137,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.individual.update',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst individual = await client.sandbox.individual.update('individual_id');\n\nconsole.log(individual.id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/individual/$INDIVIDUAL_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -2186,6 +2186,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\temployment, err := client.Sandbox.Employment.Update(\n\t\tcontext.TODO(),\n\t\t"individual_id",\n\t\tfinchgo.SandboxEmploymentUpdateParams{\n\t\t\tStartDate: finchgo.F("3/4/2020"),\n\t\t},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", employment.ID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/employment/$INDIVIDUAL_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'sandbox().employment().update',
         example:
@@ -2210,10 +2214,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.sandbox.employment.update',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst employment = await client.sandbox.employment.update('individual_id', {\n  start_date: '3/4/2020',\n});\n\nconsole.log(employment.id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/employment/$INDIVIDUAL_ID \\\n    -X PUT \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -2240,6 +2240,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpayment, err := client.Sandbox.Payment.New(context.TODO(), finchgo.SandboxPaymentNewParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", payment.PaymentID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/payment \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
+      },
       java: {
         method: 'sandbox().payment().create',
         example:
@@ -2265,10 +2269,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst payment = await client.sandbox.payment.create();\n\nconsole.log(payment.payment_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/payment \\\n    -X POST \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -2288,6 +2288,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Sandbox.Jobs.New',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tjob, err := client.Sandbox.Jobs.New(context.TODO(), finchgo.SandboxJobNewParams{\n\t\tType: finchgo.F(finchgo.SandboxJobNewParamsTypeDataSyncAll),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", job.JobID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/jobs \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "type": "data_sync_all"\n        }\'',
       },
       java: {
         method: 'sandbox().jobs().create',
@@ -2314,10 +2318,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst job = await client.sandbox.jobs.create({ type: 'data_sync_all' });\n\nconsole.log(job.job_id);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/jobs \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "type": "data_sync_all"\n        }\'',
-      },
     },
   },
   {
@@ -2338,6 +2338,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Sandbox.Jobs.Configuration.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tsandboxJobConfigurations, err := client.Sandbox.Jobs.Configuration.Get(context.TODO(), finchgo.SandboxJobConfigurationGetParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", sandboxJobConfigurations)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/jobs/configuration \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'sandbox().jobs().configuration().retrieve',
@@ -2364,10 +2368,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst sandboxJobConfigurations = await client.sandbox.jobs.configuration.retrieve();\n\nconsole.log(sandboxJobConfigurations);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/jobs/configuration \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -2392,6 +2392,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Sandbox.Jobs.Configuration.Update',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tsandboxJobConfiguration, err := client.Sandbox.Jobs.Configuration.Update(context.TODO(), finchgo.SandboxJobConfigurationUpdateParams{\n\t\tCompletionStatus: finchgo.F(finchgo.SandboxJobConfigurationUpdateParamsCompletionStatusComplete),\n\t\tType:             finchgo.F(finchgo.SandboxJobConfigurationUpdateParamsTypeDataSyncAll),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", sandboxJobConfiguration.CompletionStatus)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/sandbox/jobs/configuration \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "completion_status": "complete",\n          "type": "data_sync_all"\n        }\'',
       },
       java: {
         method: 'sandbox().jobs().configuration().update',
@@ -2418,10 +2422,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst sandboxJobConfiguration = await client.sandbox.jobs.configuration.update({\n  completion_status: 'complete',\n  type: 'data_sync_all',\n});\n\nconsole.log(sandboxJobConfiguration.completion_status);",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/sandbox/jobs/configuration \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN" \\\n    -d \'{\n          "completion_status": "complete",\n          "type": "data_sync_all"\n        }\'',
-      },
     },
   },
   {
@@ -2441,6 +2441,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Payroll.PayGroups.List',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpage, err := client.Payroll.PayGroups.List(context.TODO(), finchgo.PayrollPayGroupListParams{})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", page)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-groups \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'payroll().payGroups().list',
@@ -2467,10 +2471,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\n// Automatically fetches more pages as needed.\nfor await (const payGroupListResponse of client.payroll.payGroups.list()) {\n  console.log(payGroupListResponse.id);\n}",
       },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-groups \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
-      },
     },
   },
   {
@@ -2490,6 +2490,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.Payroll.PayGroups.Get',
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithAccessToken("My Access Token"),\n\t)\n\tpayGroup, err := client.Payroll.PayGroups.Get(\n\t\tcontext.TODO(),\n\t\t"pay_group_id",\n\t\tfinchgo.PayrollPayGroupGetParams{},\n\t)\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", payGroup.ID)\n}\n',
+      },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/employer/pay-groups/$PAY_GROUP_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
       java: {
         method: 'payroll().payGroups().retrieve',
@@ -2515,10 +2519,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.payroll.payGroups.retrieve',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  accessToken: 'My Access Token',\n});\n\nconst payGroup = await client.payroll.payGroups.retrieve('pay_group_id');\n\nconsole.log(payGroup.id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/employer/pay-groups/$PAY_GROUP_ID \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -H "Authorization: Bearer $ACCESS_TOKEN"',
       },
     },
   },
@@ -2551,6 +2551,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\tresponse, err := client.Connect.Sessions.New(context.TODO(), finchgo.ConnectSessionNewParams{\n\t\tCustomerID:   finchgo.F("x"),\n\t\tCustomerName: finchgo.F("x"),\n\t\tProducts:     finchgo.F([]finchgo.ConnectSessionNewParamsProduct{finchgo.ConnectSessionNewParamsProductBenefits}),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response.SessionID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/connect/sessions \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "customer_id": "x",\n          "customer_name": "x",\n          "products": [\n            "benefits"\n          ]\n        }\'',
+      },
       java: {
         method: 'connect().sessions().new_',
         example:
@@ -2575,10 +2579,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.connect.sessions.new',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  clientID: process.env['FINCH_CLIENT_ID'], // This is the default and can be omitted\n  clientSecret: process.env['FINCH_CLIENT_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.connect.sessions.new({\n  customer_id: 'x',\n  customer_name: 'x',\n  products: ['benefits'],\n});\n\nconsole.log(response.session_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/connect/sessions \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "customer_id": "x",\n          "customer_name": "x",\n          "products": [\n            "benefits"\n          ]\n        }\'',
       },
     },
   },
@@ -2605,6 +2605,10 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           'package main\n\nimport (\n\t"context"\n\t"fmt"\n\n\t"github.com/Finch-API/finch-api-go/v2"\n\t"github.com/Finch-API/finch-api-go/v2/option"\n)\n\nfunc main() {\n\tclient := finchgo.NewClient(\n\t\toption.WithClientID("4ab15e51-11ad-49f4-acae-f343b7794375"),\n\t\toption.WithClientSecret("My Client Secret"),\n\t)\n\tresponse, err := client.Connect.Sessions.Reauthenticate(context.TODO(), finchgo.ConnectSessionReauthenticateParams{\n\t\tConnectionID: finchgo.F("connection_id"),\n\t})\n\tif err != nil {\n\t\tpanic(err.Error())\n\t}\n\tfmt.Printf("%+v\\n", response.SessionID)\n}\n',
       },
+      http: {
+        example:
+          'curl https://api.tryfinch.com/connect/sessions/reauthenticate \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "connection_id": "connection_id"\n        }\'',
+      },
       java: {
         method: 'connect().sessions().reauthenticate',
         example:
@@ -2629,10 +2633,6 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         method: 'client.connect.sessions.reauthenticate',
         example:
           "import Finch from '@tryfinch/finch-api';\n\nconst client = new Finch({\n  clientID: process.env['FINCH_CLIENT_ID'], // This is the default and can be omitted\n  clientSecret: process.env['FINCH_CLIENT_SECRET'], // This is the default and can be omitted\n});\n\nconst response = await client.connect.sessions.reauthenticate({ connection_id: 'connection_id' });\n\nconsole.log(response.session_id);",
-      },
-      http: {
-        example:
-          'curl https://api.tryfinch.com/connect/sessions/reauthenticate \\\n    -H \'Content-Type: application/json\' \\\n    -H \'Finch-API-Version: 2020-09-17\' \\\n    -u "$FINCH_CLIENT_ID:FINCH_CLIENT_SECRET" \\\n    -d \'{\n          "connection_id": "connection_id"\n        }\'',
       },
     },
   },

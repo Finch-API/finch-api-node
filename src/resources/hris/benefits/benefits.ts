@@ -312,9 +312,22 @@ export namespace CompanyBenefit {
    * The company match for this benefit.
    */
   export interface CompanyContribution {
-    tiers: Array<CompanyContribution.Tier>;
+    /**
+     * Company match type. Supported values: "match" (a formula with tiers) or
+     * "percent" (a flat percent of pay).
+     */
+    type: 'match' | 'percent';
 
-    type: 'match';
+    /**
+     * Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+     * used for type=match.
+     */
+    amount?: number;
+
+    /**
+     * Required when type=match. Not used for type=percent.
+     */
+    tiers?: Array<CompanyContribution.Tier>;
   }
 
   export namespace CompanyContribution {
@@ -439,9 +452,22 @@ export namespace BenefitCreateParams {
    * The company match for this benefit.
    */
   export interface CompanyContribution {
-    tiers: Array<CompanyContribution.Tier>;
+    /**
+     * Company match type. Supported values: "match" (a formula with tiers) or
+     * "percent" (a flat percent of pay).
+     */
+    type: 'match' | 'percent';
 
-    type: 'match';
+    /**
+     * Percent of pay in basis points, where 100 = 1%. Required when type=percent. Not
+     * used for type=match.
+     */
+    amount?: number;
+
+    /**
+     * Required when type=match. Not used for type=percent.
+     */
+    tiers?: Array<CompanyContribution.Tier>;
   }
 
   export namespace CompanyContribution {
