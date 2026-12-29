@@ -1,5 +1,17 @@
 # Changelog
 
+## [10.11.1](https://github.com/Finch-API/finch-api-node/compare/v10.11.0...v10.11.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **sdk:** node docs index no longer changes when another sdk releases - DNG-3007 ([aa07f6d](https://github.com/Finch-API/finch-api-node/commit/aa07f6de0ae0d4c0f7093c7938849098049bd4fc))
+
+
+### Chores
+
+* **api:** rebuild SDK ([5543050](https://github.com/Finch-API/finch-api-node/commit/5543050e608ddfe902c1fd8586de264ef7d616bd))
+
 ## [10.11.0](https://github.com/Finch-API/finch-api-node/compare/v10.10.3...v10.11.0) (2026-12-28)
 
 
